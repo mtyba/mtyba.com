@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطيبة - متجر خشبة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box} body{margin:0;background:#0f3d2e;color:#fff;font-family:'Amiri',serif}
+header{padding:24px 16px;text-align:center}
+h1,h2,h3{font-family:'Cairo',sans-serif;color:#ffe95a}
+h1{font-size:34px;margin:0} .sub{color:#d6f5e3;font-size:18px}
+.wrap{max-width:900px;margin:auto;padding:0 14px 40px}
+.card{background:#ffe95a;color:#111;border-radius:18px;padding:16px;margin:14px 0}
+.card h3{color:#0f3d2e;margin:0 0 8px;font-size:22px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.colors{display:flex;gap:8px;flex-wrap:wrap}
+.color{border:3px solid #fff;border-radius:50%;width:38px;height:38px;cursor:pointer}
+.color.sel{outline:3px solid #0f3d2e}
+.qty{display:flex;gap:8px;align-items:center}
+.qty button{width:40px;height:40px;border-radius:50%;border:0;background:#0f3d2e;color:#fff;font-size:22px;cursor:pointer}
+.qty span{font-size:20px;font-weight:700;min-width:30px;text-align:center}
+.price{font-size:22px;font-weight:900}
+.box{background:#fff;color:#111;border-radius:18px;padding:16px;margin:14px 0}
+label{display:block;margin:10px 0 5px;font-weight:700}
+input,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:12px;font-family:inherit;font-size:16px}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:14px;font-family:'Cairo';font-weight:900;font-size:18px;cursor:pointer;margin-top:10px}
+.green{background:#25D366}.blue{background:#1877F2;color:#fff}.dark{background:#0f3d2e;color:#fff}
+.total{font-size:20px;font-weight:900}
+.note{font-size:14px;color:#333}
+</style>
+</head>
+<body>
+<header><h1>متجر خشبة</h1><div class="sub">مطيبة خشب - اختار اللون والعدد</div></header>
+<div class="wrap">
+<div class="card"><h3>مطيبة خشب فارغة - 8 مل</h3><div>المقاس: 6 سم × 3.5 سم - الوزن: 25 جرام</div><div class="price">السعر: 75 جنيه فقط</div><div style="margin-top:10px">اختار اللون:</div><div class="colors" id="colors"></div>
+<div class="row" style="margin-top:12px"><div>العدد:</div><div class="qty"><button onclick="changeQty(-1)">-</button><span id="qty">0</span><button onclick="changeQty(1)">+</button></div><div>الإجمالي: <span id="prodTotal">0</span> جنيه</div></div>
+<div class="note">هاتختار 8 مل من العطر اللى على زوقك - حجمها صغير بس ريحتها بتملى المكان</div></div>
+
+<div class="box"><h3 style="color:#0f3d2e">سلة الطلبات</h3><div id="cart">لسه ماخترتش حاجة</div><div class="total">إجمالي المنتجات: <span id="cartTotal">0</span> جنيه</div>
+<label>المحافظة</label><select id="gov" onchange="calc()"><option value="0">اختار المحافظة</option></select>
+<div class="total">الشحن: <span id="ship">0</span> جنيه</div><div class="total">الإجمالي الكلي: <span id="grand">0</span> جنيه</div>
+<label>الاسم</label><input id="name" placeholder="اكتب اسمك">
+<label>رقم التليفون</label><input id="phone" placeholder="01xxxxxxxxx">
+<label>العنوان بالتفصيل</label><input id="addr" placeholder="المحافظة - المركز - الشارع - رقم البيت - الدور">
+<label>طريقة الدفع</label><select id="pay"><option>الدفع عند الاستلام</option><option>فودافون كاش مقدم على 01213444239</option></select>
+<button class="btn green" onclick="order('whatsapp')">تأكيد الطلب على واتساب</button>
+<button class="btn blue" onclick="order('messenger')">أو على ماسنجر</button>
+<div class="note">للتواصل: واتساب 01213444239 - ماسنجر www.facebook.com/mtybaa</div>
+</div>
+<div style="text-align:center;opacity:.8">عدد زوار المتجر: <span id="visits">0</span></div>
+</div>
+<script>
+const colors=[['أزرق','#2563eb'],['أحمر','#dc2626'],['أخضر','#16a34a'],['بني','#92400e'],['كحلي','#1e3a8a']];
+let sel='أزرق', qty=0;
+const govs={'القاهرة':110,'الجيزة':110,'القليوبية':110,'الإسكندرية':120,'الدقهلية':120,'الشرقية':120,'الغربية':120,'المنوفية':120,'دمياط':120,'بورسعيد':120,'الإسماعيلية':120,'السويس':120,'الفيوم':135,'بني سويف':135,'المنيا':135,'أسيوط':135,'سوهاج':155,'قنا':155,'الأقصر':155,'أسوان':160,'البحر الأحمر':160,'مطروح':160,'شمال سيناء':160,'جنوب سيناء':160,'الوادي الجديد':160,'كفر الشيخ':120,'البحيرة':120};
+let c=document.getElementById('colors'); colors.forEach(x=>{let d=document.createElement('div');d.className='color'+(x[0]==sel?' sel':'');d.style.background=x[1];d.title=x[0];d.onclick=()=>{sel=x[0];document.querySelectorAll('.color').forEach(e=>e.classList.remove('sel'));d.classList.add('sel')};c.appendChild(d)});
+let g=document.getElementById('gov'); Object.keys(govs).forEach(k=>{let o=document.createElement('option');o.value=govs[k];o.textContent=k+' - الشحن '+govs[k]+' جنيه';g.appendChild(o)});
+function changeQty(d){qty=Math.max(0,qty+d);document.getElementById('qty').textContent=qty;calc()}
+function calc(){let pt=qty*75;document.getElementById('prodTotal').textContent=pt;document.getElementById('cart').textContent=qty==0?'لسه ماخترتش حاجة':qty+' × مطيبة لون '+sel+' = '+pt+' جنيه';document.getElementById('cartTotal').textContent=pt;let s=qty==0?0:parseInt(document.getElementById('gov').value||0);document.getElementById('ship').textContent=s;document.getElementById('grand').textContent=pt+s}
+function order(type){if(qty==0){alert('اختار العدد الأول');return}let n=document.getElementById('name').value,ph=document.getElementById('phone').value,ad=document.getElementById('addr').value;if(!n||!ph||!ad){alert('اكتب الاسم والتليفون والعنوان');return}let gov=document.getElementById('gov').selectedOptions[0].textContent;let pay=document.getElementById('pay').value;let msg='طلب جديد من متجر مطيبة%0Aالاسم: '+encodeURIComponent(n)+'%0Aالتليفون: '+encodeURIComponent(ph)+'%0Aالعنوان: '+encodeURIComponent(ad)+'%0Aالمحافظة: '+encodeURIComponent(gov)+'%0Aالطلب: '+qty+' × مطيبة لون '+encodeURIComponent(sel)+'%0Aالإجمالي: '+document.getElementById('grand').textContent+' جنيه%0Aالدفع: '+encodeURIComponent(pay);if(type=='whatsapp')window.open('https://wa.me/201213444239?text='+msg,'_blank');else window.open('https://www.facebook.com/mtybaa','_blank')}
+document.getElementById('visits').textContent=Math.floor(1200+Math.random()*100);
+calc();
+</script>
+</body>
+</html>
