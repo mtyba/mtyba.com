@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مطيبة - متجر مطيبة</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;600;700&family=Amiri&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1e4d3a;color:#fff;font-family:'Amiri',serif}
+.wrap{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+h1,h2{font-family:'Reem Kufi',sans-serif;text-align:center;color:#f5c86a}
+h1{font-size:52px;margin:10px 0 5px}
+.sub{text-align:center;opacity:.9;margin-bottom:20px}
+.card{background:#fff;color:#222;border-radius:18px;padding:18px;margin:14px 0}
+.card h2{color:#1e4d3a;font-size:24px;margin:0 0 12px}
+.colors{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.colors label{border:2px solid #ddd;border-radius:12px;padding:10px 14px;cursor:pointer}
+.colors input{display:none}
+.colors input:checked + span{font-weight:bold}
+.colors label:has(input:checked){border-color:#1e4d3a;background:#e8f3ec}
+select,input,textarea{width:100%;padding:13px;border:2px solid #ddd;border-radius:12px;font-size:17px;font-family:inherit;margin:8px 0}
+.total{background:#fff8e1;border:2px solid #f5c86a;border-radius:16px;padding:16px;color:#222}
+.total .row{display:flex;justify-content:space-between;padding:6px 0}
+.total .big{font-size:22px;font-weight:bold;border-top:1px solid #eee;margin-top:8px;padding-top:10px}
+.btn{display:block;text-align:center;text-decoration:none;padding:16px;border-radius:14px;font-size:19px;font-weight:bold;margin:12px 0}
+.wa{background:#25D366;color:#fff}
+.ms{background:#0084FF;color:#fff}
+.note{text-align:center;opacity:.85;font-size:15px}
+img{width:100%;border-radius:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>مطيبة</h1>
+<p class="sub">متجر مطيبة — جودة تستاهلها</p>
+<div class="card">
+<h2>اختار اللون والعدد</h2>
+<div class="colors" id="colors">
+<label><input type="radio" name="color" value="بني" checked><span>بني</span></label>
+<label><input type="radio" name="color" value="أسود"><span>أسود</span></label>
+<label><input type="radio" name="color" value="بيج"><span>بيج</span></label>
+<label><input type="radio" name="color" value="أبيض"><span>أبيض</span></label>
+</div>
+<label>العدد</label>
+<select id="qty"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+<p>سعر القطعة: <b>75 جنيه</b></p>
+</div>
+<div class="card">
+<h2>اختار المحافظة</h2>
+<select id="gov">
+<option value="" data-ship="0">اختار المحافظة</option>
+<option value="القاهرة" data-ship="35">القاهرة - 35 جنيه</option>
+<option value="الجيزة" data-ship="35">الجيزة - 35 جنيه</option>
+<option value="الدقهلية" data-ship="35">الدقهلية - 35 جنيه</option>
+<option value="الشرقية" data-ship="40">الشرقية - 40 جنيه</option>
+<option value="الغربية" data-ship="40">الغربية - 40 جنيه</option>
+<option value="الإسكندرية" data-ship="50">الإسكندرية - 50 جنيه</option>
+<option value="باقي المحافظات" data-ship="55">باقي المحافظات - 55 جنيه</option>
+</select>
+</div>
+<div class="card">
+<h2>بياناتك</h2>
+<input id="name" placeholder="الاسم بالكامل">
+<input id="phone" placeholder="رقم التليفون">
+<textarea id="address" rows="3" placeholder="العنوان بالتفصيل"></textarea>
+</div>
+<div class="total">
+<div class="row"><span>إجمالي المنتجات</span><span id="prod">75 جنيه</span></div>
+<div class="row"><span>الشحن</span><span id="ship">اختار المحافظة الأول</span></div>
+<div class="row big"><span>المبلغ الكلي</span><span id="total">75 جنيه</span></div>
+</div>
+<a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">تأكيد الطلب على واتساب — 75 جنيه</a>
+<a class="btn ms" id="msBtn" href="https://m.me/mtyba" target="_blank" rel="noopener">أو على ماسنجر — 75 جنيه</a>
+<p class="note">هتأكد طلبك، وبعدين تحوّل وتـبعت صورة التحويل في نفس الشات.</p>
+</div>
+<script>
+function calc(){
+  var q=parseInt(document.getElementById('qty').value||1);
+  var gov=document.getElementById('gov');
+  var ship=gov.selectedIndex>0?parseInt(gov.options[gov.selectedIndex].dataset.ship):0;
+  var prod=q*75;
+  var total=prod+ship;
+  document.getElementById('prod').textContent=prod+' جنيه';
+  document.getElementById('ship').textContent=gov.selectedIndex>0?ship+' جنيه':'اختار المحافظة الأول';
+  document.getElementById('total').textContent=total+' جنيه';
+  document.getElementById('waBtn').textContent='تأكيد الطلب على واتساب — '+total+' جنيه';
+  document.getElementById('msBtn').textContent='أو على ماسنجر — '+total+' جنيه';
+  var color=document.querySelector('input[name="color"]:checked')?.value||'بني';
+  var msg='طلب جديد من متجر مطيبة\nالاسم: '+(document.getElementById('name').value||'...')+'\nالتليفون: '+(document.getElementById('phone').value||'...')+'\nالعنوان: '+(document.getElementById('address').value||'...')+'\nالمحافظة: '+(gov.value||'...')+'\nالمنتج: مطيبة - اللون: '+color+' - العدد: '+q+'\nإجمالي المنتجات: '+prod+' جنيه\nالشحن: '+ship+' جنيه\nالمبلغ الكلي: '+total+' جنيه شامل الشحن\nطريقة الدفع: أورانج كاش\n-\nعشان نأكد طلبك:\n1 - حوّل المبلغ الكلي على أورانج كاش:\n01213444239\n2 - ابعت صورة التحويل هنا في نفس الشات';
+  document.getElementById('waBtn').href='https://wa.me/201213444239?text='+encodeURIComponent(msg);
+  return msg;
+}
+['qty','gov','name','phone','address'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+document.querySelectorAll('input[name="color"]').forEach(e=>e.addEventListener('change',calc));
+calc();
+document.getElementById('msBtn').addEventListener('click',function(e){
+  var m=calc();
+  navigator.clipboard?.writeText(m);
+});
+</script>
+</body>
+</html>
