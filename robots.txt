@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mtyba.com/sitemap.xml
